@@ -129,4 +129,4 @@ The password is stored here:
 
 	/var/lib/jenkins/secrets/initialAdminPassword
 	
-
+so Run : sudo cat /var/lib/jenkins/secrets/initialAdminPassword
