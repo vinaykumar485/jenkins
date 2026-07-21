@@ -116,10 +116,58 @@ Project C Jenkinsfile
 
 that is , A service's Jenkinsfile may become like  this:
 
----
-
-
----
 
 The developers don't need to know how Docker is built, how SonarQube is invoked, or how deployments work. They simply call the appropriate shared function.
+-----
 
+the complte work from for shared library
+
+
+Developer pushes code
+        │
+        ▼
+GitHub
+        │
+        ▼
+Jenkins Job Starts
+        │
+        ▼
+Reads Jenkinsfile
+        │
+        ▼
+Sees
+
+@Library('devops-library')
+
+        │
+        ▼
+Checks Global Libraries
+        │
+        ▼
+Finds
+
+Git Repository
+git@github.com:company/devops-library.git
+
+        │
+        ▼
+Git Clone
+        │
+        ▼
+Copies library into Jenkins workspace/cache
+        │
+        ▼
+Groovy compiler loads all files
+        │
+        ▼
+build()
+        │
+        ▼
+Looks inside vars/build.groovy
+        │
+        ▼
+Executes call()
+
+This is the complete lifecycle.
+
+---
