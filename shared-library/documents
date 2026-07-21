@@ -1,0 +1,125 @@
+Why was Jenkins Shared Library introduced?
+
+Let's go back to how people initially wrote Jenkins pipelines.
+
+Suppose you have three projects.
+
+GitHub
+
+├── project-A
+│   └── Jenkinsfile
+│
+├── project-B
+│   └── Jenkinsfile
+│
+└── project-C
+    └── Jenkinsfile
+
+Each project has its own Jenkinsfile.
+
+-----------------------------------------------------------------
+
+Imagine your company has:
+
+10 repositories
+50 repositories
+500 repositories
+
+Every repository has almost the same pipeline.
+
+bild
+
+Build
+↓
+
+Unit Test
+↓
+
+Sonar Scan
+↓
+
+Docker Build
+↓
+
+Push to Registry
+now yur manager says, 
+
+Deploy
+
+Now your manager says:
+
+"We have changed our Docker build process. Update every pipeline.
+so you have to edit all 500 Repositorties now, this very time sonsuming and difficlut task, 
+
+to avoid that , we have got "shared library"
+
+
+"Instead of putting all pipeline logic inside every Jenkinsfile, we move the common logic into one separate Git repository.."
+
+
+Shared Library Repository :
+--------------------------
+
+build()
+
+dockerBuild()
+
+dockerPush()
+
+deploy()
+
+Now every project has a tiny Jenkinsfile as below:
+
+
+@Library('company-library') _
+
+build()
+dockerBuild()
+dockerPush()
+deploy()
+
+Instead of 200 lines, it may only contain 10–20 lines
+
+_______________________________________________________________________________________________________________________________
+ArArchitecture
+                GitHub
+ Shared Library Repository
+      -----------------------
+	build ()
+	test ()
+	sonar ()
+	sonar build ()
+	ckerBuild()
+	dockerPush
+	      
+		|
+
+               ▲
+               │
+     Jenkins downloads library
+               │
+               ▼
+──────────────────────────────────────
+
+Project A Jenkinsfile
+        │
+        └────► build()
+
+Project B Jenkinsfile
+        │
+        └────► build()
+
+Project C Jenkinsfile
+        │
+        └────► build()
+
+
+that is , A service's Jenkinsfile may become like  this:
+
+---
+
+
+---
+
+The developers don't need to know how Docker is built, how SonarQube is invoked, or how deployments work. They simply call the appropriate shared function.
+
