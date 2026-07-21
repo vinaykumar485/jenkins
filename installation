@@ -1,0 +1,132 @@
+Update the System
+
+	sudo apt update
+	sudo apt upgrade -y
+
+Step 2: Install Java
+	java -version
+
+If Java is not installed, install OpenJDK 21:
+
+	sudo apt install openjdk-21-jdk -y
+
+Verify:
+
+	java -version  
+
+
+Install Docker
+Update packages
+	sudo apt update
+
+Install Docker
+	sudo apt install docker.io -y
+
+Start Docker
+	sudo systemctl enable docker
+	sudo systemctl start docker
+
+Check Docker status
+	sudo systemctl status docker
+
+	You should see:
+
+	Active: active (running)
+
+	Press q to exit the status screen.
+
+Check Docker version
+	docker --version
+
+	Expected output:
+
+	Docker version 28.x.x
+
+	(The exact version may differ.)
+
+Allow the ubuntu user to use Docker without sudo
+	sudo usermod -aG docker ubuntu
+
+Apply the new group membership without logging out:
+
+	newgrp docker
+Verify:
+
+	groups
+
+You should see:
+
+	ubuntu sudo docker
+
+Verify Docker works
+	docker run hello-world
+
+	Expected output:
+
+	Hello from Docker!	
+
+
+Verify:
+
+	run: groups
+
+You should see:
+
+	ubuntu sudo docker
+
+---------------------------------------------------------------------
+install jenkins
+
+Add the Jenkins repository key
+	sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
+	https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+
+Step 2: Add the Jenkins repository
+	echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+	https://pkg.jenkins.io/debian-stable binary/" | \
+	sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+Step 3: Update package information
+	sudo apt update
+
+Step 4: Install Jenkins
+	sudo apt install jenkins -y
+
+Step 5: Start Jenkins
+	sudo systemctl enable jenkins
+	sudo systemctl start jenkins
+
+Step 6: Verify Jenkins is running
+	sudo systemctl status jenkins
+
+	You should see something like:
+
+	Active: active (running)
+
+	Press q to exit the status screen.
+
+Step 7: Verify Jenkins is listening on port 8080
+
+	sudo ss -tulpn | grep 8080
+
+	Expected output:
+
+	LISTEN 0 50 *:8080
+
+	This confirms Jenkins is accepting connections.
+
+Step 8: Open the Jenkins UI
+
+	In your browser, visit:
+
+	http://<pubic ip>:8080
+
+You should see:
+
+Unlock Jenkins
+
+The password is stored here:
+
+	/var/lib/jenkins/secrets/initialAdminPassword
+	
+
